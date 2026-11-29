@@ -1775,6 +1775,14 @@ body.rtl .guide-grid,
 @keyframes admin-pulse { to { opacity: .48; } }
 @media (prefers-reduced-motion: reduce) { .admin-skeleton-line { animation: none; } }
 
+/* Storefront product-grid skeleton: same grey and pulse as the admin loading state */
+.product-skeleton-card { pointer-events: none; }
+.product-skeleton-image { background: #d9d1c5; animation: admin-pulse 1.2s ease-in-out infinite alternate; }
+.product-skeleton-copy { display: grid; gap: 8px; padding: 14px 0 4px; }
+.product-skeleton-line { height: 10px; background: #d9d1c5; animation: admin-pulse 1.2s ease-in-out infinite alternate; }
+.product-skeleton-line.short { width: 58%; }
+@media (prefers-reduced-motion: reduce) { .product-skeleton-image, .product-skeleton-line { animation: none; } }
+
 /* Order confirmation (Checkout success state) */
 .confirmation-page {
   min-height: 100vh;
