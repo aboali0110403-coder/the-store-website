@@ -208,7 +208,7 @@ export default function ProductDetail() {
                     onClick={() => setActiveImage(img)}
                     aria-label={`View photo ${i + 1}`}
                   >
-                    <img src={img} alt={`${product.name} thumbnail ${i + 1}`} />
+                    <img src={img} alt={`${product.name} thumbnail ${i + 1}`} loading="lazy" decoding="async" />
                   </button>
                 ))}
               </div>
@@ -447,7 +447,7 @@ export default function ProductDetail() {
                 <article key={rel.id} className="product-card">
                   <div className="product-image-wrap">
                     <Link href={`/shop/${rel.slug}`} className="product-image-link">
-                        {rel.image ? <img src={rel.image} alt={rel.alt || (isAr ? rel.nameAr : rel.name)} /> : <span className="product-image-placeholder" role="img" aria-label={isAr ? 'صورة المنتج غير متاحة' : 'Product image unavailable'}>{isAr ? 'الصورة غير متاحة' : 'Image not available'}</span>}
+                        {rel.image ? <img src={rel.image} alt={rel.alt || (isAr ? rel.nameAr : rel.name)} loading="lazy" decoding="async" /> : <span className="product-image-placeholder" role="img" aria-label={isAr ? 'صورة المنتج غير متاحة' : 'Product image unavailable'}>{isAr ? 'الصورة غير متاحة' : 'Image not available'}</span>}
                     </Link>
                   </div>
                   <div className="product-card-copy">
