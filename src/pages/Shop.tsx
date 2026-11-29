@@ -2,6 +2,7 @@ import React, { useMemo, useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
 import { Search, SlidersHorizontal, Heart, Plus, Sparkles } from 'lucide-react';
 import { useBoutique } from '../components/SiteShell';
+import ProductGridSkeleton from '../components/ProductGridSkeleton';
 import { Product } from '../lib/store';
 
 export default function Shop() {
@@ -225,7 +226,9 @@ export default function Shop() {
 
           {/* Product Grid */}
           <div className="shop-results">
-            {filteredProducts.length === 0 ? (
+            {loadingCatalog && products.length === 0 ? (
+              <ProductGridSkeleton isAr={isAr} />
+            ) : filteredProducts.length === 0 ? (
               <div className="empty-results" role="status" aria-live="polite">
                 <Sparkles size={32} />
                 <h2>{loadingCatalog ? (isAr ? 'جارٍ تحميل الكتالوج' : 'Loading the catalog') : isAr ? 'لم نعثر على قطع مطابقة' : 'No matching pieces found'}</h2>
@@ -276,7 +279,7 @@ export default function Shop() {
                           <Heart size={16} fill={wish ? 'currentColor' : 'none'} />
                         </button>
                         <Link href={`/shop/${product.slug}`} className="product-image-link">
-                          {product.image ? <img src={product.image} alt={product.alt || (isAr ? product.nameAr : product.name)} /> : <span className="product-image-placeholder" role="img" aria-label={isAr ? 'صورة المنتج غير متاحة' : 'Product image unavailable'}>{isAr ? 'الصورة غير متاحة' : 'Image not available'}</span>}
+                          {product.image ? <img src={product.image} alt={product.alt || (isAr ? product.nameAr : product.name)} loading="lazy" decoding="async" /> : <span className="product-image-placeholder" role="img" aria-label={isAr ? 'صورة المنتج غير متاحة' : 'Product image unavailable'}>{isAr ? 'الصورة غير متاحة' : 'Image not available'}</span>}
                         </Link>
                         <Link href={`/shop/${product.slug}`} className="quick-view">
                           {isAr ? 'عرض التفاصيل والمقاسات' : 'View Details & Sizes'}
